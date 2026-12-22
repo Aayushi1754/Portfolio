@@ -13,7 +13,7 @@ import ParticlesBackground from "./components/ParticlesBackground";
 export default function App(){
   return(
     <div className="relative bg-gradient-to-br from-emerald-900 via-emerald-700 to-teal-600 text-white">
-      <ParticlesBackground />
+    <ParticlesBackground /> {/*partciles in the background */}
       <Navbar />
       <Home/>
       <About/>
