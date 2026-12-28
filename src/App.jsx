@@ -3,6 +3,7 @@ import React from 'react'
 import NotFound from './pages/NotFound'
 import Home from './pages/Home'
 
+
 const App = () => {
   return (
     <BrowserRouter>

@@ -25,7 +25,7 @@
     }
    }
    @keyframes pulse-subtle{
-    0% 100%{
+    0% ,100%{
       opacity:1;
     }
     50%{
@@ -93,16 +93,16 @@ padding-inline:2rem;
 @media(width >=640px){
   max-width:640px;
 }
-@media(width >=768){
+@media(width >=768px){
   max-width:768px;
 }
-@media(width >=1024){
-  max: width 1024px;
+@media(width >=1024px){
+  max-width :1024px;
 }
-@media(width >=1280){
+@media(width >=1280px){
   max-width:1280px;
 }
-@media(width >=1400){
+@media(width >=1400px){
   max-width:1400px;
 }
 }
@@ -116,7 +116,7 @@ padding-inline:2rem;
 }
 @utility gradient-border{
   @apply relative rounded-md;
-  background:linear-gradient(to right, hsl(var(--card)),hsl(var(--card)));  {/* var is variable declared above for the color border */} 
+  background:linear-gradient(to right, hsl(var(--card)),hsl(var(--card)));  /* var is variable declared above for the color border */
   background-clip:padding-box;
   border:1px solid transparent;
 }
