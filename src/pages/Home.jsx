@@ -1,7 +1,8 @@
 import React from 'react'
-import {ThemeToggle} from "../components/ThemeToggle"
-import StarComponent from "../components/StarComponent"
+import {ThemeToggle} from "../components/ThemeToggle";
+import StarComponent from "../components/StarComponent";
 import Navbar from "../components/Navbar"
+import HeroSection from "../components/HeroSection";
 
 const Home = () => {
   return (
@@ -11,6 +12,9 @@ const Home = () => {
        { /* Background effect */}
        <StarComponent />
        <Navbar/>
+       <main>
+        <HeroSection />
+       </main>
     </div>
   )
 }
