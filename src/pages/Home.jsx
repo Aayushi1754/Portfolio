@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar"
 import HeroSection from "../components/HeroSection";
 import About from "../components/About";
 import Skills from "../components/Skills";
+import Projects from "../components/Projects"
 const Home = () => {
   return (
     <div className="min-h-screen container bg-background text-foreground overflow-x-hidden">
@@ -17,6 +18,7 @@ const Home = () => {
         <HeroSection />
         <About />
         <Skills/>
+        <Projects/>
        </main>
     </div>
   )
