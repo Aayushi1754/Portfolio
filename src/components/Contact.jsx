@@ -1,16 +1,43 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
+import emailjs from "@emailjs/browser";
 import { Mail, Phone, MapPin,Send } from "lucide-react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 import {cn} from '@/lib/utils'
 
 const Contact = () => {
-    const handleSubmit=(e) =>{
-        e.preventDefault()
-        setTimeout(() =>{
+  const formRef = useRef();
+  const [isSending, setIsSending] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
 
-    },1500)
-}
+  const sendEmail = (e) => {
+    e.preventDefault();
+    setIsSending(true);
+    setStatusMessage("");
+
+    emailjs
+      .sendForm(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        formRef.current,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      )
+      .then(
+        () => {
+          setIsSending(false);
+          setStatusMessage("Message sent successfully! I will get back to you soon.");
+          formRef.current.reset();
+        },
+        (error) => {
+          setIsSending(false);
+          setStatusMessage("Failed to send message. Please try again.");
+          console.error("EmailJS Error:", error.text);
+        }
+      );
+  };
+
   return (
     <section
     id="contact"className="py-24 px-4 relative bg-secondary/30">
@@ -94,12 +121,12 @@ const Contact = () => {
                     <h3 className="text-2xl font-semibold mb-4">
                         Send a message
                     </h3>
-                    <form className="space-y-6">
+                    <form  ref={formRef} onSubmit={sendEmail}className="space-y-6">
                         <div>
                             <label htmlFor="name" className="block text-sm font-medium mb-2">
                                 Your Name
                             </label>
-                            <input type="text" id="name" name="name" required className="w-full px-4 py-3 rounded-md border-input bg-background focus:outline-hidden focus:ring-2 focus-ring-primary" 
+                            <input type="text" id="name" name="name" required className="w-full px-4 py-3 rounded-md border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary" 
                             placeholder="Pedro Machad0..." />
                         </div>
 
@@ -107,7 +134,7 @@ const Contact = () => {
                             <label htmlFor="email" className="block text-sm font-medium mb-2">
                                 Your Email
                             </label>
-                            <input type="email" id="email" name="email" required className="w-full px-4 py-3 rounded-md border-input bg-background focus:outline-hidden focus:ring-2 focus-ring-primary" 
+                            <input type="email" id="email" name="email" required className="w-full px-4 py-3 rounded-md border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary" 
                             placeholder="john@gmail.com" />
                         </div>
 
@@ -115,16 +142,24 @@ const Contact = () => {
                             <label htmlFor="message" className="block text-sm font-medium mb-2">
                                 Your Message
                             </label>
-                            <textarea id="message" required className="w-full px-4 py-3 rounded-md border-input bg-background focus:outline-hidden focus:ring-2 focus-ring-primary resize-none" 
+                            <textarea 
+                            id="message" 
+                            name="message"
+                            required 
+                            className="w-full px-4 py-3 rounded-md border-input bg-background focus:outline-hidden focus:ring-2 focus:ring-primary resize-none" 
                             placeholder="Hello , I like to talk about ...." />
                         </div>
-                        <button type="submit " className={cn("cosmic-button w-full flex items-center justify-center gap-2",
+                        <button type="submit" className={cn("cosmic-button w-full flex items-center justify-center gap-2",
 
                         )}> Send Message
                             <Send  size={16}/>
 
                         </button>
-
+{statusMessage && (
+  <p className="text-sm text-center text-primary pt-2">
+    {statusMessage}
+  </p>
+)}
                     </form>
                 </div>
         </div>

@@ -7,6 +7,7 @@ import About from "../components/About";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects"
 import Contact from "../components/Contact"
+import Footer from "../components/Footer"
 const Home = () => {
   return (
     <div className="min-h-screen container bg-background text-foreground overflow-x-hidden">
@@ -21,6 +22,7 @@ const Home = () => {
         <Skills/>
         <Projects/>
         <Contact/>
+        <Footer />
        </main>
     </div>
   )

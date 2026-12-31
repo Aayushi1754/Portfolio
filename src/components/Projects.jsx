@@ -3,16 +3,16 @@ import {Github,ArrowRight} from "lucide-react"
 const projects=[
     {
         id:1,
-        title:"Kisan Sarthi AI Landing Page",
-        description:" A beautiful landing page using react and tailwind CSS",
+        title:"Kisan Sarthi ",
+        description:"Full Stack project full-stack, AI-powered agricultural assistance platform designed to provide farmers with accessible agricultural information ",
         image:"/projects/project1.png",
         tags:["React","Tailwind CSS","FastAPI","PostgresSQL" ],
         githubUrl:"https://github.com/Aayushi1754/Kisan_sarthi_AI"
     },
      {
         id:2,
-        title:"FloodSense dashboard",
-        description:" A beautiful landing page using react and tailwind CSS",
+        title:"FloodSense ",
+        description:" FloodSense is an intelligent flood-relief management system designed to support faster and more organized disaster response during floods in Assam, India. ",
         image:"/projects/project2.png",
         tags:["React","Tailwind CSS","FastAPI","MySQL","OPerating system","NLP","OCR" ],
         githubUrl:"https://github.com/Aayushi1754/Assam-Flood-Intelligence-System"
@@ -20,7 +20,7 @@ const projects=[
      {
         id:3,
         title:"Medimind-AI",
-        description:" A beautiful landing page using react and tailwind CSS",
+        description:" our 24/7 AI Wellness Companion An AI-powered healthcare chatbot designed to make preliminary health guidance, symptom exploration, and wellness information accessible anytime in clear, everyday language.",
         image:"/projects/project3.jpeg",
         tags:["React","Tailwind CSS","FastAPI","PostgresSQL" ,"Machine Learning" ],
         githubUrl:"https://github.com/Aayushi1754/Medimind-AI"
